@@ -1,6 +1,6 @@
 Welcome to the SecurityValidator wiki!
 
-###Why Make This Tool?
+### Why Make This Tool?
 
 Even though Macs are generally more secure than other computing platforms, that does not mean that there are zero security risks. Remember when the Sparkle framework was compromised? Even legitimate, well-intentioned apps were introducing vulnerabilities if they used Sparkle. As a result, more and more InfoSec departments want some sort of assurance that the software being installed on company devices is legitimate and won't introduce risk to the company.
 
