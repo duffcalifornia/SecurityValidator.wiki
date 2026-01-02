@@ -75,11 +75,15 @@ The processor is designed to be run either as part of a larger AutoPkg automatio
 * Path to the team_ids.txt file
 * AutoPkg recipe name (optional)
 
+#### As a Stand Alone Script
+
 If you want to run the processor as a standalone script, you will run the following commands in Terminal:
 
 `PYTHONPATH="/Library/AutoPkg" /usr/local/autopkg/python /path/to/SecurityValidator.py --file_path /path/to/downloaded/installer --id_file /path/to/team_ids.txt`
 
 When you run the processor on its own, it will tell you whether the .pkg/.app has been successfully notarized by Apple or not, and if all found Developer ID(s) exist in team_ids.txt.
+
+#### In a Yaml Recipe
 
 If you build your AutoPkg recipes in yaml, you will insert the below code **before** the MunkiImport/JamfPackageUploader/etc processors - this way if the installer does not pass the checks, the recipe stops and the malicious installer is not uploaded to your repository:
 
@@ -94,6 +98,8 @@ Process:
       # Optional: toggle security strictness
       fail_on_world_writable: true
 ```
+
+#### In an XML Recipe
 
 If you write your recipes using XML, add the following XML block to a local override in a similar location as you would in a yaml recipe (after the installer is downloaded but before it is uploaded anywhere):
 
